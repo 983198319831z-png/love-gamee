@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه سؤال مهم ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #e7ddff);
+    overflow: hidden;
+  }
+  .card {
+    width: min(90vw, 430px); min-height: 310px; padding: 34px 22px;
+    background: rgba(255,255,255,.92); border-radius: 26px;
+    box-shadow: 0 16px 45px rgba(90,40,90,.16);
+    text-align: center; position: relative;
+  }
+  .heart { font-size: 48px; margin-bottom: 12px; }
+  h1 { font-size: 25px; color: #4a3155; margin: 8px 0 28px; }
+  .buttons { display: flex; justify-content: center; gap: 18px; min-height: 56px; }
+  button {
+    border: 0; border-radius: 14px; padding: 13px 30px;
+    font-size: 18px; font-family: inherit; cursor: pointer;
+    touch-action: manipulation;
+  }
+  #yes { background: #e94f91; color: white; }
+  #no {
+    background: #eee8f2; color: #55465c;
+    position: fixed; left: 54%; top: 62%;
+    transition: left .13s ease, top .13s ease;
+    z-index: 5;
+  }
+  #answer { color: #d83f83; font-size: 22px; font-weight: bold; min-height: 32px; margin-top: 25px; }
+  .hint { color: #887b8d; font-size: 13px; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">💗</div>
+    <h1>یه سؤال مهم... دوستم داری؟</h1>
+    <div class="buttons">
+      <button id="yes">آره ❤️</button>
+    </div>
+    <div id="answer"></div>
+    <div class="hint">فقط یه جواب درست وجود داره! 😉</div>
+  </main>
+
+  <button id="no" aria-label="نه">نه 🙃</button>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const answer = document.getElementById('answer');
+
+function moveNo() {
+  const pad = 14;
+  const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+  const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+  const x = pad + Math.random() * Math.max(0, maxX - pad);
+  const y = pad + Math.random() * Math.max(0, maxY - pad);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+noBtn.addEventListener('pointerenter', moveNo);
+noBtn.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  moveNo();
+});
+noBtn.addEventListener('click', (event) => {
+  event.preventDefault();
+  moveNo();
+});
+yesBtn.addEventListener('click', () => {
+  answer.textContent = 'می‌دونستم! ❤️🥰';
+  noBtn.style.display = 'none';
+});
+window.addEventListener('resize', moveNo);
+</script>
+</body>
+</html>
